@@ -32,3 +32,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Mockup & Design Reference Files
+/_1/
+/_2/
+/_3/
+/_4/
+/_5/
+/_6/
+/_7/
+/admin_dashboard/
+/admin_users/
+/login/
+/pdf/
+/workflow/
+/lsec_logo_1_3f1f1e.png
+/design_system.md
