@@ -1,0 +1,1018 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แดชบอร์ดติดตามสถานะเอกสาร (มุมมองครูเจ้าของเอกสาร) — ศูนย์การศึกษาพิเศษ ประจำจังหวัดลำพูน</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0F5C63',
+        'brand-ochre': '#D97706',
+        'light-primary': '#004349',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F5C63',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#904D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEDE3',
+        'light-on-secondary-container': '#4D2600',
+        'light-tertiary': '#5C310E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEDE4',
+        'light-on-tertiary-container': '#4E2504',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-warning': '#904D00',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCC3',
+        'light-on-warning-container': '#2F1500',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#C5FFCA',
+        'light-on-success-container': '#00210A',
+        'light-background': '#F6F8F9',
+        'light-on-background': '#101D23',
+        'light-surface': '#F6F8F9',
+        'light-surface-dim': '#DCE5E9',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EDF2F4',
+        'light-surface-container': '#E4ECEF',
+        'light-surface-container-high': '#DCE5E9',
+        'light-surface-container-highest': '#D2DCE1',
+        'light-on-surface': '#101D23',
+        'light-surface-variant': '#DBE4E5',
+        'light-on-surface-variant': '#3F484A',
+        'light-outline': '#6F797A',
+        'light-outline-variant': '#BFC8C9',
+        'light-inverse-surface': '#253238',
+        'light-inverse-on-surface': '#E4F3FA',
+        'light-inverse-primary': '#90D1D9',
+        'dark-primary': '#90D1D9',
+        'dark-on-primary': '#00363B',
+        'dark-primary-container': '#0F5C63',
+        'dark-on-primary-container': '#CAF9FF',
+        'dark-secondary': '#FFB77D',
+        'dark-on-secondary': '#4D2600',
+        'dark-secondary-container': '#6E3900',
+        'dark-on-secondary-container': '#FFDCC3',
+        'dark-tertiary': '#FCB88B',
+        'dark-on-tertiary': '#4E2504',
+        'dark-tertiary-container': '#784723',
+        'dark-on-tertiary-container': '#FFEDE4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-warning': '#FFB77D',
+        'dark-on-warning': '#4D2600',
+        'dark-warning-container': '#6E3900',
+        'dark-on-warning-container': '#FFDCC3',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#C5FFCA',
+        'dark-background': '#07151A',
+        'dark-on-background': '#D6E5EC',
+        'dark-surface': '#07151A',
+        'dark-surface-dim': '#07151A',
+        'dark-surface-bright': '#2E3B41',
+        'dark-surface-container-lowest': '#031015',
+        'dark-surface-container-low': '#101D23',
+        'dark-surface-container': '#142127',
+        'dark-surface-container-high': '#1E2C31',
+        'dark-surface-container-highest': '#29373C',
+        'dark-on-surface': '#D6E5EC',
+        'dark-surface-variant': '#3F484A',
+        'dark-on-surface-variant': '#BFC8C9',
+        'dark-outline': '#899294',
+        'dark-outline-variant': '#3F484A',
+        'dark-inverse-surface': '#D6E5EC',
+        'dark-inverse-on-surface': '#253238',
+        'dark-inverse-primary': '#21676F',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'gutter-2xl': '24px',
+        'page-margin': '32px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Prompt"', 'sans-serif'],
+        'headline': ['"Prompt"', 'sans-serif'],
+        'title': ['"Prompt"', 'sans-serif'],
+        'body': ['"Noto Sans Thai"', 'sans-serif'],
+        'label': ['"Noto Sans Thai"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Noto+Sans+Thai:wght@400;500;600&amp;family=Prompt:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Top Navigation Bar (Teacher View — Admin Workflow Settings hidden) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1360px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCwFPoz2B-9wx58wPds1QYDAPsn6YjsqQ0KBR8V0KSvDimnfqFQZZUKs3dnFVefe45St1qfvuNsXHjdqE9idVBnfHoBLVKKCaRfiHBKtXyMfwDCHyHttlg6Eb1_zGHqjnZR75MRtZ3ECVpeeL2Hn5EzoLxebMGYpzui9aZHeNVO4J5uRMdJYvKR8rxCYKRKzljT3scN9P6M_7n5sUlXjDR_EIeMckY35gChl_Jgzn9EWy_f7pVsZbHgKArx" alt="ตราสัญลักษณ์ศูนย์การศึกษาพิเศษ ประจำจังหวัดลำพูน" class="w-10 h-10 object-contain shrink-0">
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface leading-tight">ระบบตรวจสอบและลงนามเอกสารวิชาการ</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">ศูนย์การศึกษาพิเศษ ประจำจังหวัดลำพูน</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation Links (Teacher Scope Only) -->
+        <nav aria-label="เมนูหลัก" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="#teacher-dashboard" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">folder_shared</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">เอกสารของฉัน</span>
+          </a>
+          <a href="#pdf-signing" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_document</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ตรวจและเซ็น PDF</span>
+          </a>
+        </nav>
+
+        <!-- Teacher Identity & Primary CTA -->
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="hidden lg:flex items-center gap-gutter-sm min-w-0 bg-light-surface-container-low border border-light-outline-variant rounded px-gutter-md py-gutter-xs">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">person</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface leading-tight">ครูสมหญิง ใจดี</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant leading-tight">ครูผู้สอน • เจ้าของเอกสาร</span>
+            </div>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" id="btn-new-doc" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ส่งเอกสารใหม่</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 w-full max-w-[1360px] mx-auto px-page-margin py-section flex flex-col gap-section">
+
+      <!-- Page Header & Academic Term -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface text-balance">ติดตามสถานะเอกสารของฉัน</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            อัปโหลดไฟล์ PDF เพื่อส่งเข้าสายงานอนุมัติที่แอดมินกำหนด ติดตามว่าเอกสารค้างอยู่ที่ขั้นตอนใด และแก้ไขรายการที่ถูกส่งกลับ
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant">
+            สิทธิ์จากแอดมิน: ส่งเอกสาร • เปิดดู • แก้ไข • ลบ
+          </span>
+          <div class="flex items-center gap-gutter-sm text-light-on-surface-variant">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">calendar_today</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">ภาคเรียนที่ 2 ปีการศึกษา 2569</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Compact Status Strip (4-Column Grid) -->
+      <section aria-label="สรุปสถานะเอกสารของฉัน" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-xl items-stretch">
+        <!-- Metric 1: Total Submitted -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">เอกสารที่ฉันส่งทั้งหมด</h2>
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">description</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">6</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">รายการในภาคเรียนที่ 2/2569</p>
+          </div>
+        </article>
+
+        <!-- Metric 2: Needs Revision (High Priority for Teacher) -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">ต้องแก้ไขและส่งใหม่</h2>
+            <span class="material-symbols-outlined text-[20px] text-light-error" aria-hidden="true">assignment_return</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="display-lg" class="font-headline text-display-lg text-light-error tabular-nums">1</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">ถูกส่งกลับจากผู้ตรวจสอบ</p>
+          </div>
+        </article>
+
+        <!-- Metric 3: Waiting for Signers -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">กำลังรอผู้เซ็นตามขั้นตอน</h2>
+            <span class="material-symbols-outlined text-[20px] text-light-secondary" aria-hidden="true">pending_actions</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">3</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">รวมถึง 1 รายการที่รอคุณลงนาม</p>
+          </div>
+        </article>
+
+        <!-- Metric 4: Completed -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">อนุมัติครบถ้วนแล้ว</h2>
+            <span class="material-symbols-outlined text-[20px] text-light-success" aria-hidden="true">verified</span>
+          </header>
+          <div class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums">2</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">พร้อมดาวน์โหลดฉบับสมบูรณ์</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Action Queue First: Teacher's Priority Actions -->
+      <section aria-label="รายการที่ต้องดำเนินการของฉัน" class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">รายการที่ต้องดำเนินการของฉัน</h2>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-[24px] h-6 px-gutter-sm rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant">
+              <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">2</span>
+            </span>
+          </div>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            เอกสารที่ถูกส่งกลับแก้ไข และเอกสารที่ถึงคิวของคุณลงนาม
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+          <!-- Priority Card 1: Returned Document needing Teacher Revision -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">DOC-2569-0138</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container text-light-on-error-container">ส่งกลับแก้ไข (ขั้นตอนที่ 4/6)</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-pretty">แบบคำร้องขอปรับแผนกิจกรรมบำบัดรายบุคคล ภาคเรียนที่ 2</h3>
+              <div class="bg-light-error-container text-light-on-error-container border border-light-outline-variant rounded p-gutter-md flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">assignment_return</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-pretty">
+                  หัวหน้าฝ่ายบริหารงานวิชาการ: &#34;กรุณาปรับแก้ไขตัวชี้วัดเป้าหมายระยะยาวในหน้า 3 ให้สอดคล้องกับเกณฑ์ประเมินใหม่&#34;
+                </p>
+              </div>
+            </header>
+
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">ส่งกลับเมื่อ 11 ธ.ค. 2569</span>
+              <button type="button" data-action="open-revision-modal" data-doc-id="DOC-2569-0138" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">ดูรายละเอียดและอัปโหลดแก้ไข</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Priority Card 2: Waiting for Teacher's Signature (Step 2/6) -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <header class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">DOC-2569-0140</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md px-gutter-sm py-gutter-xs rounded-sm bg-light-warning-container text-light-on-warning-container">รอคุณลงนาม (ขั้นตอนที่ 2/6)</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface text-pretty">แผนการจัดการศึกษาเฉพาะบุคคล (IEP) ด.ญ.กัญญารัตน์ ใจมั่น</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                ผู้ปกครองลงนามเรียบร้อยแล้ว • ถึงลำดับของ ครูผู้สอน เพื่อลากวางลายเซ็นและส่งต่อหัวหน้าห้องเรียน
+              </p>
+            </header>
+
+            <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">ครบกำหนด 15 ธ.ค. 2569</span>
+              <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">draw</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">เปิดตรวจและวางลายเซ็น</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- Full Document Tracking Registry Table (Teacher's Submitted Documents) -->
+      <section aria-label="เอกสารที่ฉันยื่นเรื่องทั้งหมด" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-gutter-md">
+          <!-- Status Filter Tabs -->
+          <div role="tablist" aria-label="กรองตามสถานะเอกสาร" class="flex flex-wrap items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded border border-light-outline-variant">
+            <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-tab px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">ทั้งหมด (6)</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="returned" class="filter-tab px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">ต้องแก้ไข (1)</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="pending" class="filter-tab px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">กำลังรอเซ็น (3)</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-filter="completed" class="filter-tab px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">อนุมัติครบถ้วน (2)</span>
+            </button>
+          </div>
+
+          <!-- Search & Admin-Configured Workflow Filter -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <label for="doc-search" class="sr-only">ค้นหาเอกสารของฉัน</label>
+              <input id="doc-search" type="search" placeholder="ค้นหารหัส หรือชื่อเอกสาร..." class="w-full sm:w-72 pl-9 pr-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0">
+            </div>
+            <label for="workflow-filter" class="sr-only">ประเภท Workflow</label>
+            <select id="workflow-filter" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+              <option value="all">ทุกสายงาน Workflow</option>
+              <option value="สายงาน IEP 6 ขั้นตอน">สายงาน IEP 6 ขั้นตอน</option>
+              <option value="สายงานประเมินพัฒนาการ 5 ขั้นตอน">สายงานประเมินพัฒนาการ 5 ขั้นตอน</option>
+              <option value="สายงานบันทึกข้อความวิชาการ 4 ขั้นตอน">สายงานบันทึกข้อความวิชาการ 4 ขั้นตอน</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Table Container -->
+        <!-- COMPONENT: table-interactive -->
+        <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-light-surface-container-lowest border border-light-outline-variant rounded overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">รหัสเอกสาร</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">ชื่อเอกสารวิชาการและรายละเอียด</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">ความคืบหน้าสายงานอนุมัติ</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">สถานะล่าสุด</span>
+                  </th>
+                  <th scope="col" class="px-gutter-lg py-gutter-md text-right text-light-on-surface-variant whitespace-nowrap">
+                    <span data-design-text-token="label-md" class="font-label text-label-md">การดำเนินการ</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="doc-table-body" class="divide-y divide-light-outline-variant">
+                <!-- Rendered dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Revision Reason Modal (Hidden by default) -->
+    <div id="revision-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-light-inverse-surface/60">
+      <div role="dialog" aria-modal="true" aria-labelledby="modal-title" class="w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-2xl flex flex-col gap-gutter-lg">
+        <header class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="modal-doc-code" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">DOC-2569-0138</span>
+            <h3 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">รายละเอียดการส่งกลับแก้ไข</h3>
+          </div>
+          <button type="button" id="btn-close-revision" aria-label="ปิดหน้าต่าง" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="flex flex-col gap-gutter-md">
+          <div class="bg-light-error-container text-light-on-error-container border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_return</span>
+              <span id="modal-reviewer" data-design-text-token="label-lg" class="font-label text-label-lg">ส่งกลับโดย: หัวหน้าฝ่ายบริหารงานวิชาการ</span>
+            </div>
+            <p id="modal-reason" data-design-text-token="body-md" class="font-body text-body-md">
+              กรุณาปรับแก้ไขตัวชี้วัดเป้าหมายระยะยาวในหน้า 3 ให้สอดคล้องกับเกณฑ์ประเมินใหม่ และแนบตารางเวลาฝึกทักษะเพิ่มเติม
+            </p>
+          </div>
+          <p id="modal-timestamp" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+            บันทึกเมื่อ 11 ธ.ค. 2569 • 15:42 น.
+          </p>
+        </div>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+          <button type="button" id="btn-dismiss-revision" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ปิดหน้าต่าง</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">อัปโหลดไฟล์ PDF ฉบับแก้ไข</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Submit New Document Modal (Teacher selects Admin-defined workflow) -->
+    <div id="new-doc-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-light-inverse-surface/60">
+      <div role="dialog" aria-modal="true" aria-labelledby="new-doc-title" class="w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-2xl flex flex-col gap-gutter-lg">
+        <header class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <h3 id="new-doc-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">ส่งเอกสารวิชาการใหม่เข้าสู่ระบบ</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">เลือกสายงาน Workflow ที่แอดมินกำหนดไว้ล่วงหน้า และแนบไฟล์ PDF</p>
+          </div>
+          <button type="button" id="btn-close-new-doc" aria-label="ปิดหน้าต่าง" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <form class="flex flex-col gap-gutter-lg" onsubmit="return false;">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="input-doc-title" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">ชื่อเอกสารวิชาการ</label>
+            <input id="input-doc-title" type="text" placeholder="เช่น แผนการจัดการศึกษาเฉพาะบุคคล (IEP) ด.ช...." class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="select-admin-workflow" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">สายงานการลงนาม (กำหนดโดยแอดมิน)</label>
+            <select id="select-admin-workflow" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+              <option value="6">สายงาน IEP 6 ขั้นตอน (ผู้ปกครอง → ครู → หัวหน้าห้อง → หน.วิชาการ → รองวิชาการ → ผอ.)</option>
+              <option value="5">สายงานประเมินพัฒนาการ 5 ขั้นตอน (ผู้ปกครอง → ครู → หัวหน้าห้อง → รองวิชาการ → ผอ.)</option>
+              <option value="4">สายงานบันทึกข้อความวิชาการ 4 ขั้นตอน (ครู → หน.วิชาการ → รองวิชาการ → ผอ.)</option>
+            </select>
+          </div>
+
+          <div class="border border-dashed border-light-outline rounded p-gutter-xl bg-light-surface-container-low flex flex-col items-center justify-center gap-gutter-xs text-center">
+            <span class="material-symbols-outlined text-[28px] text-light-primary" aria-hidden="true">picture_as_pdf</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">เลือกไฟล์ PDF จากเครื่องของคุณ</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">รองรับเฉพาะไฟล์ .pdf ขนาดไม่เกิน 20 MB</span>
+          </div>
+        </form>
+
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+          <button type="button" id="btn-dismiss-new-doc" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ยกเลิก</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ถัดไป: กำหนดจุดวางลายเซ็นบน PDF</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- View Document Modal -->
+    <div id="view-doc-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-light-inverse-surface/60">
+      <div role="dialog" aria-modal="true" aria-labelledby="view-doc-title" class="w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-2xl flex flex-col gap-gutter-lg">
+        <header class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="view-doc-code" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">DOC-2569-0142</span>
+            <h3 id="view-doc-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">รายละเอียดเอกสารวิชาการ</h3>
+          </div>
+          <button type="button" id="btn-close-view" aria-label="ปิดหน้าต่าง" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+        <div class="flex flex-col gap-gutter-md">
+          <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-xs">
+            <span id="view-doc-name" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface"></span>
+            <span id="view-doc-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant"></span>
+          </div>
+          <div id="view-doc-steps" class="flex flex-col gap-gutter-xs"></div>
+        </div>
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+          <button type="button" id="btn-dismiss-view" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ปิดหน้าต่าง</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">เปิดไฟล์ PDF เต็มจอ</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Edit Document Modal -->
+    <div id="edit-doc-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-light-inverse-surface/60">
+      <div role="dialog" aria-modal="true" aria-labelledby="edit-doc-heading" class="w-full max-w-lg bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-2xl flex flex-col gap-gutter-lg">
+        <header class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="edit-doc-code" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">DOC-2569-0142</span>
+            <h3 id="edit-doc-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">แก้ไขข้อมูลและไฟล์เอกสาร</h3>
+          </div>
+          <button type="button" id="btn-close-edit" aria-label="ปิดหน้าต่าง" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+        <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="edit-doc-title-input" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">ชื่อเอกสารวิชาการ</label>
+            <input id="edit-doc-title-input" type="text" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="edit-doc-group-input" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">กลุ่มงาน / ระดับชั้น</label>
+            <input id="edit-doc-group-input" type="text" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container-lowest border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+          </div>
+          <div class="border border-dashed border-light-outline rounded p-gutter-lg bg-light-surface-container-low flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">upload_file</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">อัปโหลดไฟล์ PDF ฉบับใหม่แทนที่ไฟล์เดิม (ถ้ามี)</span>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">เลือกไฟล์</span>
+          </div>
+        </form>
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+          <button type="button" id="btn-dismiss-edit" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ยกเลิก</span>
+          </button>
+          <button type="button" id="btn-save-edit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">บันทึกการแก้ไข</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="delete-doc-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-gutter-lg bg-light-inverse-surface/60">
+      <div role="dialog" aria-modal="true" aria-labelledby="delete-doc-heading" class="w-full max-w-md bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-2xl flex flex-col gap-gutter-lg">
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm text-light-error">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">delete_forever</span>
+            <h3 id="delete-doc-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">ยืนยันการลบเอกสาร</h3>
+          </div>
+          <button type="button" id="btn-close-delete" aria-label="ปิดหน้าต่าง" class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+        <p id="delete-doc-message" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+          คุณต้องการลบเอกสารนี้ออกจากระบบใช่หรือไม่? การลบไม่สามารถกู้คืนได้
+        </p>
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+          <button type="button" id="btn-dismiss-delete" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ยกเลิก</span>
+          </button>
+          <button type="button" id="btn-confirm-delete" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded bg-light-error text-light-on-error">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">ยืนยันการลบเอกสาร</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const teacherDocuments = [
+        {
+          id: "DOC-2569-0142",
+          title: "แผนการจัดการศึกษาเฉพาะบุคคล (IEP) ด.ช.ธนกฤต วงศ์คำ",
+          workflowName: "สายงาน IEP 6 ขั้นตอน",
+          group: "งานการศึกษาพิเศษ ระดับปฐมวัย",
+          updatedAt: "12 ธ.ค. 2569 • 09:45 น.",
+          status: "pending",
+          steps: [
+            { role: "ผู้ปกครอง", state: "done" },
+            { role: "ครู", state: "done" },
+            { role: "หัวหน้าห้องเรียน", state: "done" },
+            { role: "หัวหน้าฝ่ายบริหารงานวิชาการ", state: "done" },
+            { role: "รองฝ่ายบริหารงานวิชาการ", state: "current" },
+            { role: "ผู้อำนวยการ", state: "wait" }
+          ]
+        },
+        {
+          id: "DOC-2569-0140",
+          title: "แผนการจัดการศึกษาเฉพาะบุคคล (IEP) ด.ญ.กัญญารัตน์ ใจมั่น",
+          workflowName: "สายงาน IEP 6 ขั้นตอน",
+          group: "งานการศึกษาพิเศษ ระดับปฐมวัย",
+          updatedAt: "12 ธ.ค. 2569 • 08:30 น.",
+          status: "pending",
+          steps: [
+            { role: "ผู้ปกครอง", state: "done" },
+            { role: "ครู", state: "current" },
+            { role: "หัวหน้าห้องเรียน", state: "wait" },
+            { role: "หัวหน้าฝ่ายบริหารงานวิชาการ", state: "wait" },
+            { role: "รองฝ่ายบริหารงานวิชาการ", state: "wait" },
+            { role: "ผู้อำนวยการ", state: "wait" }
+          ]
+        },
+        {
+          id: "DOC-2569-0138",
+          title: "แบบคำร้องขอปรับแผนกิจกรรมบำบัดรายบุคคล ภาคเรียนที่ 2",
+          workflowName: "สายงาน IEP 6 ขั้นตอน",
+          group: "งานกิจกรรมบำบัด",
+          updatedAt: "11 ธ.ค. 2569 • 15:42 น.",
+          status: "returned",
+          returnedBy: "หัวหน้าฝ่ายบริหารงานวิชาการ",
+          returnReason: "กรุณาปรับแก้ไขตัวชี้วัดเป้าหมายระยะยาวในหน้า 3 ให้สอดคล้องกับเกณฑ์ประเมินใหม่ และแนบตารางเวลาฝึกทักษะเพิ่มเติม",
+          steps: [
+            { role: "ผู้ปกครอง", state: "done" },
+            { role: "ครู", state: "done" },
+            { role: "หัวหน้าห้องเรียน", state: "done" },
+            { role: "หัวหน้าฝ่ายบริหารงานวิชาการ", state: "returned" },
+            { role: "รองฝ่ายบริหารงานวิชาการ", state: "wait" },
+            { role: "ผู้อำนวยการ", state: "wait" }
+          ]
+        },
+        {
+          id: "DOC-2569-0136",
+          title: "แบบสรุปผลการประเมินพัฒนาการนักเรียน กลุ่มออทิสติก",
+          workflowName: "สายงานประเมินพัฒนาการ 5 ขั้นตอน",
+          group: "งานวัดและประเมินผล",
+          updatedAt: "11 ธ.ค. 2569 • 11:20 น.",
+          status: "pending",
+          steps: [
+            { role: "ผู้ปกครอง", state: "done" },
+            { role: "ครู", state: "done" },
+            { role: "หัวหน้าห้องเรียน", state: "current" },
+            { role: "รองฝ่ายบริหารงานวิชาการ", state: "wait" },
+            { role: "ผู้อำนวยการ", state: "wait" }
+          ]
+        },
+        {
+          id: "DOC-2569-0131",
+          title: "แผนการจัดการศึกษาเฉพาะบุคคล (IEP) ด.ช.กิตติกวิน แสงคำ",
+          workflowName: "สายงาน IEP 6 ขั้นตอน",
+          group: "งานการศึกษาพิเศษ ระดับประถม",
+          updatedAt: "10 ธ.ค. 2569 • 14:30 น.",
+          status: "completed",
+          steps: [
+            { role: "ผู้ปกครอง", state: "done" },
+            { role: "ครู", state: "done" },
+            { role: "หัวหน้าห้องเรียน", state: "done" },
+            { role: "หัวหน้าฝ่ายบริหารงานวิชาการ", state: "done" },
+            { role: "รองฝ่ายบริหารงานวิชาการ", state: "done" },
+            { role: "ผู้อำนวยการ", state: "done" }
+          ]
+        },
+        {
+          id: "DOC-2569-0126",
+          title: "บันทึกข้อความขออนุมัติจัดซื้อสื่อเสริมพัฒนาการกล้ามเนื้อมัดเล็ก",
+          workflowName: "สายงานบันทึกข้อความวิชาการ 4 ขั้นตอน",
+          group: "งานพัฒนาหลักสูตร",
+          updatedAt: "08 ธ.ค. 2569 • 16:05 น.",
+          status: "completed",
+          steps: [
+            { role: "ครู", state: "done" },
+            { role: "หัวหน้าฝ่ายบริหารงานวิชาการ", state: "done" },
+            { role: "รองฝ่ายบริหารงานวิชาการ", state: "done" },
+            { role: "ผู้อำนวยการ", state: "done" }
+          ]
+        }
+      ];
+
+      let activeFilter = "all";
+      let searchQuery = "";
+      let workflowFilter = "all";
+
+      const tableBody = document.getElementById("doc-table-body");
+      const searchInput = document.getElementById("doc-search");
+      const workflowSelect = document.getElementById("workflow-filter");
+      const filterTabs = document.querySelectorAll(".filter-tab");
+
+      const revisionModal = document.getElementById("revision-modal");
+      const modalDocCode = document.getElementById("modal-doc-code");
+      const modalReviewer = document.getElementById("modal-reviewer");
+      const modalReason = document.getElementById("modal-reason");
+      const modalTimestamp = document.getElementById("modal-timestamp");
+
+      const newDocModal = document.getElementById("new-doc-modal");
+
+      function getCurrentPendingRole(doc) {
+        const current = doc.steps.find(s => s.state === "current");
+        return current ? current.role : null;
+      }
+
+      function renderStatusBadge(doc) {
+        if (doc.status === "completed") {
+          return `
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-success-container text-light-on-success-container border border-light-outline-variant">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">อนุมัติครบถ้วน</span>
+            </span>
+          `;
+        }
+        if (doc.status === "returned") {
+          return `
+            <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container text-light-on-error-container border border-light-outline-variant">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">assignment_return</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">ส่งกลับแก้ไข</span>
+            </span>
+          `;
+        }
+        const pendingRole = getCurrentPendingRole(doc);
+        const label = pendingRole === "ครู" ? "รอคุณลงนาม" : "รอ" + pendingRole;
+        return `
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-warning-container text-light-on-warning-container border border-light-outline-variant">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">schedule</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">${label}</span>
+          </span>
+        `;
+      }
+
+      function renderPipelineBar(doc) {
+        const total = doc.steps.length;
+        const doneCount = doc.steps.filter(s => s.state === "done").length;
+        const segments = doc.steps.map(step => {
+          let colorClass = "bg-light-surface-container-highest";
+          if (step.state === "done") colorClass = "bg-light-success";
+          else if (step.state === "current") colorClass = "bg-light-secondary";
+          else if (step.state === "returned") colorClass = "bg-light-error";
+          return `<span title="${step.role}" class="h-2 flex-1 rounded-sm ${colorClass}"></span>`;
+        }).join("");
+
+        return `
+          <div class="flex flex-col gap-gutter-xs min-w-[200px]">
+            <div class="flex items-center gap-gutter-xs">${segments}</div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant tabular-nums">
+              ผ่านแล้ว ${doneCount}/${total} ขั้นตอน • ${doc.workflowName}
+            </span>
+          </div>
+        `;
+      }
+
+      function renderRowAction(doc) {
+        const primaryBtn = (doc.status !== "completed" && doc.status !== "returned" && getCurrentPendingRole(doc) === "ครู")
+          ? `<button type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">draw</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">เซ็น</span>
+            </button>`
+          : "";
+
+        return `
+          <div class="inline-flex items-center justify-end gap-gutter-xs">
+            ${primaryBtn}
+            <button
+              type="button"
+              data-action="view-doc"
+              data-doc-id="${doc.id}"
+              title="เปิดดูเอกสาร"
+              aria-label="เปิดดูเอกสาร ${doc.id}"
+              class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">เปิดดู</span>
+            </button>
+            <button
+              type="button"
+              data-action="edit-doc"
+              data-doc-id="${doc.id}"
+              title="แก้ไขเอกสาร"
+              aria-label="แก้ไขเอกสาร ${doc.id}"
+              class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">แก้ไข</span>
+            </button>
+            <button
+              type="button"
+              data-action="delete-doc"
+              data-doc-id="${doc.id}"
+              title="ลบเอกสาร"
+              aria-label="ลบเอกสาร ${doc.id}"
+              class="inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-light-surface-container-lowest text-light-error border border-light-outline-variant hover:bg-light-error-container transition-colors duration-state-change"
+            >
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">ลบ</span>
+            </button>
+          </div>
+        `;
+      }
+
+      function renderTable() {
+        const filtered = teacherDocuments.filter(doc => {
+          const matchesStatus = activeFilter === "all" || doc.status === activeFilter;
+          const matchesWorkflow = workflowFilter === "all" || doc.workflowName === workflowFilter;
+          const q = searchQuery.trim().toLowerCase();
+          const matchesSearch = !q ||
+            doc.id.toLowerCase().includes(q) ||
+            doc.title.toLowerCase().includes(q);
+          return matchesStatus && matchesWorkflow && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+          tableBody.innerHTML = `
+            <tr>
+              <td colspan="5" class="px-gutter-lg py-gutter-2xl text-center text-light-on-surface-variant">
+                <span data-design-text-token="body-md" class="font-body text-body-md">ไม่พบเอกสารที่ตรงกับเงื่อนไขการค้นหา</span>
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tableBody.innerHTML = filtered.map(doc => `
+          <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <td class="px-gutter-lg py-gutter-lg whitespace-nowrap align-top">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${doc.id}</span>
+            </td>
+            <td class="px-gutter-lg py-gutter-lg align-top">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">${doc.title}</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+                  ${doc.group} • อัปเดตล่าสุด ${doc.updatedAt}
+                </span>
+              </div>
+            </td>
+            <td class="px-gutter-lg py-gutter-lg align-top">
+              ${renderPipelineBar(doc)}
+            </td>
+            <td class="px-gutter-lg py-gutter-lg whitespace-nowrap align-top">
+              ${renderStatusBadge(doc)}
+            </td>
+            <td class="px-gutter-lg py-gutter-lg text-right whitespace-nowrap align-top">
+              ${renderRowAction(doc)}
+            </td>
+          </tr>
+        `).join("");
+      }
+
+      filterTabs.forEach(tab => {
+        tab.addEventListener("click", function () {
+          activeFilter = this.getAttribute("data-filter");
+          filterTabs.forEach(t => {
+            const isSelected = t === this;
+            t.setAttribute("aria-selected", String(isSelected));
+            if (isSelected) {
+              t.className = "filter-tab px-gutter-md py-gutter-xs rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant";
+            } else {
+              t.className = "filter-tab px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change";
+            }
+          });
+          renderTable();
+        });
+      });
+
+      searchInput.addEventListener("input", function (e) {
+        searchQuery = e.target.value;
+        renderTable();
+      });
+
+      workflowSelect.addEventListener("change", function (e) {
+        workflowFilter = e.target.value;
+        renderTable();
+      });
+
+      const viewDocModal = document.getElementById("view-doc-modal");
+      const editDocModal = document.getElementById("edit-doc-modal");
+      const deleteDocModal = document.getElementById("delete-doc-modal");
+      let targetDocId = null;
+
+      document.body.addEventListener("click", function (e) {
+        const revBtn = e.target.closest("[data-action='open-revision-modal']");
+        if (revBtn) {
+          const docId = revBtn.getAttribute("data-doc-id");
+          const doc = teacherDocuments.find(d => d.id === docId);
+          if (doc) {
+            modalDocCode.textContent = doc.id;
+            modalReviewer.textContent = "ส่งกลับโดย: " + (doc.returnedBy || "ผู้ตรวจสอบ");
+            modalReason.textContent = doc.returnReason || "";
+            modalTimestamp.textContent = "บันทึกเมื่อ " + doc.updatedAt;
+            revisionModal.removeAttribute("hidden");
+          }
+          return;
+        }
+
+        const viewBtn = e.target.closest("[data-action='view-doc']");
+        if (viewBtn) {
+          const doc = teacherDocuments.find(d => d.id === viewBtn.getAttribute("data-doc-id"));
+          if (doc) {
+            document.getElementById("view-doc-code").textContent = doc.id;
+            document.getElementById("view-doc-name").textContent = doc.title;
+            document.getElementById("view-doc-meta").textContent = doc.group + " • " + doc.workflowName + " • อัปเดต " + doc.updatedAt;
+            document.getElementById("view-doc-steps").innerHTML = doc.steps.map((s, idx) =>
+              `<div class="flex items-center justify-between px-gutter-md py-gutter-xs rounded border border-light-outline-variant bg-light-surface-container-lowest">
+                <span class="font-label text-label-md text-light-on-surface">${idx + 1}. ${s.role}</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant">${s.state === "done" ? "ลงนามแล้ว" : s.state === "current" ? "รอลงนาม" : s.state === "returned" ? "ส่งกลับแก้ไข" : "รอดำเนินการ"}</span>
+              </div>`
+            ).join("");
+            viewDocModal.removeAttribute("hidden");
+          }
+          return;
+        }
+
+        const editBtn = e.target.closest("[data-action='edit-doc']");
+        if (editBtn) {
+          const doc = teacherDocuments.find(d => d.id === editBtn.getAttribute("data-doc-id"));
+          if (doc) {
+            targetDocId = doc.id;
+            document.getElementById("edit-doc-code").textContent = doc.id;
+            document.getElementById("edit-doc-title-input").value = doc.title;
+            document.getElementById("edit-doc-group-input").value = doc.group;
+            editDocModal.removeAttribute("hidden");
+          }
+          return;
+        }
+
+        const delBtn = e.target.closest("[data-action='delete-doc']");
+        if (delBtn) {
+          const doc = teacherDocuments.find(d => d.id === delBtn.getAttribute("data-doc-id"));
+          if (doc) {
+            targetDocId = doc.id;
+            document.getElementById("delete-doc-message").textContent = `คุณต้องการลบเอกสาร "${doc.title}" (${doc.id}) ออกจากระบบใช่หรือไม่? การลบไม่สามารถกู้คืนได้`;
+            deleteDocModal.removeAttribute("hidden");
+          }
+        }
+      });
+
+      document.getElementById("btn-close-revision").addEventListener("click", () => revisionModal.setAttribute("hidden", ""));
+      document.getElementById("btn-dismiss-revision").addEventListener("click", () => revisionModal.setAttribute("hidden", ""));
+      document.getElementById("btn-close-view").addEventListener("click", () => viewDocModal.setAttribute("hidden", ""));
+      document.getElementById("btn-dismiss-view").addEventListener("click", () => viewDocModal.setAttribute("hidden", ""));
+      document.getElementById("btn-close-edit").addEventListener("click", () => editDocModal.setAttribute("hidden", ""));
+      document.getElementById("btn-dismiss-edit").addEventListener("click", () => editDocModal.setAttribute("hidden", ""));
+      document.getElementById("btn-close-delete").addEventListener("click", () => deleteDocModal.setAttribute("hidden", ""));
+      document.getElementById("btn-dismiss-delete").addEventListener("click", () => deleteDocModal.setAttribute("hidden", ""));
+
+      document.getElementById("btn-save-edit").addEventListener("click", function () {
+        const doc = teacherDocuments.find(d => d.id === targetDocId);
+        if (doc) {
+          doc.title = document.getElementById("edit-doc-title-input").value.trim() || doc.title;
+          doc.group = document.getElementById("edit-doc-group-input").value.trim() || doc.group;
+          renderTable();
+        }
+        editDocModal.setAttribute("hidden", "");
+      });
+
+      document.getElementById("btn-confirm-delete").addEventListener("click", function () {
+        const idx = teacherDocuments.findIndex(d => d.id === targetDocId);
+        if (idx !== -1) {
+          teacherDocuments.splice(idx, 1);
+          renderTable();
+        }
+        deleteDocModal.setAttribute("hidden", "");
+      });
+
+      document.getElementById("btn-new-doc").addEventListener("click", function () {
+        newDocModal.removeAttribute("hidden");
+      });
+      document.getElementById("btn-close-new-doc").addEventListener("click", function () {
+        newDocModal.setAttribute("hidden", "");
+      });
+      document.getElementById("btn-dismiss-new-doc").addEventListener("click", function () {
+        newDocModal.setAttribute("hidden", "");
+      });
+
+      renderTable();
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-prompt: 'Prompt';
+    --font-noto-sans-thai: 'Noto Sans Thai';
+    --font-ibm-plex-mono: 'IBM Plex Mono';
+  }
+
+  html,
+  body {
+    background-color: #f6f8f9;
+    color: #101d23;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
