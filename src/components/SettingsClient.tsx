@@ -97,11 +97,41 @@ export function SettingsClient({
   }
 
   async function handleUploadSignature(file: File) {
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+      setError('รองรับเฉพาะไฟล์ PNG, JPG หรือ WebP เท่านั้น');
+      return;
+    }
     setSavingSig(true);
     setError(null);
     try {
+      // Normalize uploaded image to clean PNG to prevent embed errors in PDF signing
+      const pngFile = await new Promise<File>((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new window.Image();
+          img.onload = () => {
+            const maxWidth = 600;
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const canvas = window.document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return resolve(file);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob((blob) => {
+              if (!blob) return resolve(file);
+              resolve(new File([blob], file.name.replace(/\.[^.]+$/, '.png'), { type: 'image/png' }));
+            }, 'image/png');
+          };
+          img.onerror = () => resolve(file);
+          img.src = String(ev.target?.result || '');
+        };
+        reader.onerror = () => resolve(file);
+        reader.readAsDataURL(file);
+      });
+
       const formData = new FormData();
-      formData.append('file', file);
+      formData.append('file', pngFile);
       formData.append('label', sigLabel.trim() || file.name);
       const res = await fetch('/api/signatures', {
         method: 'POST',

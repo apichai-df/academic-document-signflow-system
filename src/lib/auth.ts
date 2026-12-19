@@ -1,9 +1,10 @@
+import { cache } from 'react';
 import { redirect } from 'next/navigation';
 import { createAdminClient, createClient, isSupabaseConfigured } from '@/lib/supabase/server';
 import { ROLE_DASHBOARD_PATH } from '@/lib/roles';
 import type { RoleCode, UserProfile } from '@/types/database';
 
-export async function getCurrentUserProfile(): Promise<UserProfile | null> {
+export const getCurrentUserProfile = cache(async (): Promise<UserProfile | null> => {
   if (!isSupabaseConfigured()) {
     return null;
   }
@@ -22,7 +23,7 @@ export async function getCurrentUserProfile(): Promise<UserProfile | null> {
     .single();
 
   return (profile as UserProfile | null) ?? null;
-}
+});
 
 export async function requireUserProfile(allowedRoles?: RoleCode[]): Promise<UserProfile> {
   const profile = await getCurrentUserProfile();

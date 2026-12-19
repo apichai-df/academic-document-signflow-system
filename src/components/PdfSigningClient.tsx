@@ -119,14 +119,41 @@ export function PdfSigningClient({
 
   function handleUploadChange(file: File) {
     if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
-      setError('รองรับเฉพาะไฟล์ PNG หรือ JPG เท่านั้น');
+      setError('รองรับเฉพาะไฟล์ PNG, JPG หรือ WebP เท่านั้น');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setError('ขนาดไฟล์รูปลายเซ็นต้องไม่เกิน 5 MB');
       return;
     }
     const reader = new FileReader();
     reader.onload = (ev) => {
-      setUploadedDataUrl(String(ev.target?.result || ''));
-      setUploadedFileName(file.name);
-      setError(null);
+      const rawDataUrl = String(ev.target?.result || '');
+      const img = new window.Image();
+      img.onload = () => {
+        // Normalize any uploaded image (JPG/PNG/WebP/EXIF) to clean PNG for reliable pdf-lib embedding
+        const maxWidth = 600;
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+        const canvas = window.document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          setUploadedDataUrl(rawDataUrl);
+          setUploadedFileName(file.name);
+          setError(null);
+          return;
+        }
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        setUploadedDataUrl(canvas.toDataURL('image/png'));
+        setUploadedFileName(file.name);
+        setError(null);
+      };
+      img.onerror = () => {
+        setError('ไม่สามารถอ่านไฟล์รูปภาพนี้ได้ กรุณาลองเลือกไฟล์ PNG หรือ JPG อื่น');
+      };
+      img.src = rawDataUrl;
     };
     reader.readAsDataURL(file);
   }

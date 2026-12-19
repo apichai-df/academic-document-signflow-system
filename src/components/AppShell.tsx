@@ -79,8 +79,8 @@ export function AppShell({ profile, workflows = [], children }: AppShellProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-light-surface">
-      <header className="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
-        <div className="max-w-[1360px] mx-auto px-gutter-lg sm:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+        <div className="max-w-[1360px] mx-auto px-gutter-lg sm:px-page-margin h-[72px] flex items-center justify-between gap-gutter-md">
           <Link href={dashboardPath} className="flex items-center gap-gutter-md min-w-0">
             <Image
               src="/images/lsec-logo.png"
@@ -108,11 +108,12 @@ export function AppShell({ profile, workflows = [], children }: AppShellProps) {
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={true}
                   aria-current={active ? 'page' : undefined}
                   className={
                     active
-                      ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant'
-                      : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change'
+                      ? 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-low text-light-primary border border-light-outline-variant'
+                      : 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-md text-light-on-surface hover:bg-light-surface-container-low hover:text-light-primary transition-colors duration-state-change'
                   }
                 >
                   <Icon className="w-[18px] h-[18px]" />

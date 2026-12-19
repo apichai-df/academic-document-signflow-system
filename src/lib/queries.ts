@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { createClient } from '@/lib/supabase/server';
 import type {
   AuditLogRecord,
@@ -6,37 +7,37 @@ import type {
   WorkflowRoute,
 } from '@/types/database';
 
-export async function getActiveWorkflowRoutes(): Promise<WorkflowRoute[]> {
+export const getActiveWorkflowRoutes = cache(async (): Promise<WorkflowRoute[]> => {
   const supabase = await createClient();
   const { data } = await supabase
     .from('workflow_routes')
-    .select('*')
+    .select('id, code, name, document_type, steps, allow_all_submit, allow_owner_crud, is_active, created_at, updated_at')
     .eq('is_active', true)
     .order('created_at', { ascending: true });
   return (data as WorkflowRoute[] | null) ?? [];
-}
+});
 
-export async function getAllWorkflowRoutes(): Promise<WorkflowRoute[]> {
+export const getAllWorkflowRoutes = cache(async (): Promise<WorkflowRoute[]> => {
   const supabase = await createClient();
   const { data } = await supabase
     .from('workflow_routes')
-    .select('*')
+    .select('id, code, name, document_type, steps, allow_all_submit, allow_owner_crud, is_active, created_at, updated_at')
     .order('created_at', { ascending: true });
   return (data as WorkflowRoute[] | null) ?? [];
-}
+});
 
-export async function getDashboardDocuments(): Promise<DocumentRecord[]> {
+export const getDashboardDocuments = cache(async (): Promise<DocumentRecord[]> => {
   const supabase = await createClient();
   const { data } = await supabase
     .from('documents')
     .select(
-      '*, owner:users!documents_owner_id_fkey(id, full_name, username, classroom, department), workflow_route:workflow_routes(id, code, name, document_type, allow_owner_crud), document_steps(*)'
+      'id, doc_code, title, document_type, student_name, academic_year, semester, department, classroom, owner_id, workflow_route_id, current_step_order, total_steps, current_role_code, status, pdf_storage_path, signed_pdf_storage_path, return_reason, returned_by_name, returned_at, due_date, created_at, updated_at, owner:users!documents_owner_id_fkey(id, full_name, username, classroom, department), workflow_route:workflow_routes(id, code, name, document_type, allow_owner_crud), document_steps(id, document_id, step_order, role_code, role_name_th, rule_description, status, actor_id, actor_name, acted_at, comment)'
     )
     .order('updated_at', { ascending: false })
-    .limit(100);
+    .limit(50);
 
   return (data as DocumentRecord[] | null) ?? [];
-}
+});
 
 export async function getInitialAuditLogs(limit = 50): Promise<{
   logs: AuditLogRecord[];

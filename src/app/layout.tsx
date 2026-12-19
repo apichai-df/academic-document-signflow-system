@@ -1,11 +1,27 @@
 import type { Metadata } from 'next';
-import '@fontsource/prompt/500.css';
-import '@fontsource/prompt/600.css';
-import '@fontsource/noto-sans-thai/400.css';
-import '@fontsource/noto-sans-thai/500.css';
-import '@fontsource/noto-sans-thai/600.css';
-import '@fontsource/ibm-plex-mono/500.css';
+import { IBM_Plex_Mono, Noto_Sans_Thai, Source_Sans_3 } from 'next/font/google';
 import './globals.css';
+
+const sourceSans = Source_Sans_3({
+  subsets: ['latin'],
+  weight: ['400', '600', '700'],
+  variable: '--font-source-sans',
+  display: 'swap',
+});
+
+const notoSansThai = Noto_Sans_Thai({
+  subsets: ['thai'],
+  weight: ['400', '600', '700'],
+  variable: '--font-noto-sans-thai',
+  display: 'swap',
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['500'],
+  variable: '--font-ibm-plex-mono',
+  display: 'swap',
+});
 
 export const metadata: Metadata = {
   title: 'ระบบตรวจสอบและลงนามเอกสารวิชาการ — ศูนย์การศึกษาพิเศษ ประจำจังหวัดลำพูน',
@@ -19,7 +35,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th">
+    <html
+      lang="th"
+      className={`${sourceSans.variable} ${notoSansThai.variable} ${ibmPlexMono.variable}`}
+    >
       <body className="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
         {children}
       </body>

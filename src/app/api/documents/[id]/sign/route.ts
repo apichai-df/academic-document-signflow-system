@@ -141,19 +141,25 @@ export async function POST(
     let sourceType: 'draw' | 'upload' = 'draw';
 
     if (signatureDataUrl) {
-      const match = signatureDataUrl.match(/^data:(image\/png|image\/jpeg);base64,(.+)$/);
+      const match = signatureDataUrl.match(/^data:(image\/png|image\/jpeg|image\/webp);base64,(.+)$/);
       if (!match) {
         return NextResponse.json({ error: 'รูปแบบข้อมูลลายเซ็นไม่ถูกต้อง' }, { status: 400 });
       }
-      sigMime = match[1] as 'image/png' | 'image/jpeg';
+      sigMime = match[1] === 'image/jpeg' ? 'image/jpeg' : 'image/png';
       sigBytes = Buffer.from(match[2], 'base64');
       sourceType = body.sourceType === 'upload' ? 'upload' : 'draw';
       const ext = sigMime === 'image/jpeg' ? 'jpg' : 'png';
       sigStoragePath = `${user.id}/doc-${doc.doc_code}-step${currentStep.step_order}-${Date.now()}.${ext}`;
 
-      await supabase.storage
+      const { error: uploadSigErr } = await supabase.storage
         .from('user-signatures')
         .upload(sigStoragePath, sigBytes, { contentType: sigMime, upsert: false });
+      if (uploadSigErr) {
+        return NextResponse.json(
+          { error: `อัปโหลดรูปลายเซ็นไม่สำเร็จ: ${uploadSigErr.message}` },
+          { status: 400 }
+        );
+      }
     } else if (vaultSignatureId) {
       const { data: vaultSig } = await supabase
         .from('signatures')
@@ -198,34 +204,41 @@ export async function POST(
         const targetPage = pages[Math.min(pages.length - 1, pageNumber - 1)];
         const { width: pageW, height: pageH } = targetPage.getSize();
 
-        const embeddedImg =
-          sigMime === 'image/jpeg'
-            ? await pdfDoc.embedJpg(sigBytes)
-            : await pdfDoc.embedPng(sigBytes);
+        let embeddedImg;
+        try {
+          embeddedImg =
+            sigMime === 'image/jpeg'
+              ? await pdfDoc.embedJpg(sigBytes)
+              : await pdfDoc.embedPng(sigBytes);
+        } catch {
+          // Fallback: attempt opposite decoder if image bytes don't match header mime
+          embeddedImg =
+            sigMime === 'image/jpeg'
+              ? await pdfDoc.embedPng(sigBytes)
+              : await pdfDoc.embedJpg(sigBytes);
+        }
 
-        const sigBoxW = 140;
-        const sigBoxH = 54;
-        const pdfX = normX * pageW;
-        const pdfY = pageH - normY * pageH - sigBoxH;
+        const maxW = 140;
+        const maxH = 54;
+        const imgRatio = embeddedImg.width / Math.max(1, embeddedImg.height);
+        let sigBoxW = maxW;
+        let sigBoxH = maxW / imgRatio;
+        if (sigBoxH > maxH) {
+          sigBoxH = maxH;
+          sigBoxW = maxH * imgRatio;
+        }
+        const pdfX = Math.max(12, Math.min(pageW - sigBoxW - 12, normX * pageW));
+        const pdfY = Math.max(12, Math.min(pageH - sigBoxH - 12, pageH - normY * pageH - sigBoxH));
 
         targetPage.drawImage(embeddedImg, {
-          x: Math.max(12, Math.min(pageW - sigBoxW - 12, pdfX)),
-          y: Math.max(12, Math.min(pageH - sigBoxH - 12, pdfY)),
+          x: pdfX,
+          y: pdfY,
           width: sigBoxW,
           height: sigBoxH,
         });
 
-        const monoFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
-        const stampText = `Signed Step ${currentStep.step_order}/${doc.total_steps} • ${new Date().toISOString().slice(0, 16).replace('T', ' ')}`;
-        targetPage.drawText(stampText, {
-          x: Math.max(12, Math.min(pageW - sigBoxW - 12, pdfX)),
-          y: Math.max(4, Math.min(pageH - 12, pdfY - 10)),
-          size: 7.5,
-          font: monoFont,
-          color: rgb(0, 0.26, 0.29),
-        });
-
         if (includeDateStamp) {
+          const monoFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
           const dX = Math.max(12, Math.min(pageW - 130, dateNormX * pageW));
           const dY = Math.max(12, Math.min(pageH - 24, pageH - dateNormY * pageH - 18));
           targetPage.drawText(`Date: ${new Date().toISOString().slice(0, 10)}`, {
@@ -233,15 +246,21 @@ export async function POST(
             y: dY,
             size: 9,
             font: monoFont,
-            color: rgb(0.06, 0.11, 0.14),
+            color: rgb(0.06, 0.07, 0.08),
           });
         }
 
         const outBytes = Buffer.from(await pdfDoc.save());
         nextSignedPdfPath = `${doc.owner_id}/${doc.doc_code}-signed-step${currentStep.step_order}-${Date.now()}.pdf`;
-        await supabase.storage
+        const { error: pdfUploadErr } = await supabase.storage
           .from('academic-pdfs')
           .upload(nextSignedPdfPath, outBytes, { contentType: 'application/pdf', upsert: false });
+        if (pdfUploadErr) {
+          return NextResponse.json(
+            { error: `บันทึกไฟล์ PDF ที่ลงนามไม่สำเร็จ: ${pdfUploadErr.message}` },
+            { status: 400 }
+          );
+        }
       }
     }
 
@@ -324,8 +343,13 @@ export async function POST(
     });
   } catch (err) {
     console.error('Sign error:', err);
+    const detail = err instanceof Error ? err.message : '';
     return NextResponse.json(
-      { error: 'เกิดข้อผิดพลาดในการบันทึกลายเซ็น' },
+      {
+        error: detail
+          ? `เกิดข้อผิดพลาดในการบันทึกลายเซ็น: ${detail}`
+          : 'เกิดข้อผิดพลาดในการบันทึกลายเซ็น',
+      },
       { status: 500 }
     );
   }

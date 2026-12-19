@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import {
   AlertCircle,
-  CheckCircle2,
   Eye,
   EyeOff,
   History,
@@ -26,12 +25,10 @@ export function LoginForm({ supabaseReady }: LoginFormProps) {
   const [remember, setRemember] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
-    setSuccessMsg(null);
 
     if (!username.trim() || !password) {
       setError('กรุณากรอกชื่อผู้ใช้งานและรหัสผ่าน');
@@ -49,15 +46,14 @@ export function LoginForm({ supabaseReady }: LoginFormProps) {
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || 'ชื่อผู้ใช้งานหรือรหัสผ่านไม่ถูกต้อง');
+        setLoading(false);
         return;
       }
 
-      setSuccessMsg('เข้าสู่ระบบสำเร็จ กำลังพาไปยังแดชบอร์ดตามบทบาทของคุณ...');
-      router.push(data.redirectTo || '/dashboard');
+      router.replace(data.redirectTo || '/dashboard');
       router.refresh();
     } catch {
       setError('ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้ กรุณาลองใหม่อีกครั้ง');
-    } finally {
       setLoading(false);
     }
   }
@@ -65,11 +61,11 @@ export function LoginForm({ supabaseReady }: LoginFormProps) {
   return (
     <div className="min-h-screen flex flex-col justify-between bg-light-surface">
       <main className="flex-1 flex items-center justify-center px-gutter-lg sm:px-page-margin py-gutter-2xl">
-        <div className="w-full max-w-[960px] bg-light-surface-container-lowest border border-light-outline-variant rounded grid grid-cols-1 md:grid-cols-12 overflow-hidden">
-          {/* Left Institutional Panel */}
-          <aside className="md:col-span-5 bg-light-primary text-light-on-primary p-gutter-2xl flex flex-col justify-between gap-gutter-2xl">
+        <div className="w-full max-w-[960px] bg-light-surface-container-lowest border border-light-outline-variant rounded-lg grid grid-cols-1 md:grid-cols-12 overflow-hidden">
+          {/* Left Institutional Panel — Coursera Callout Navy */}
+          <aside className="md:col-span-5 bg-callout-navy text-light-on-primary p-gutter-2xl flex flex-col justify-between gap-gutter-2xl">
             <div className="flex flex-col gap-gutter-lg">
-              <div className="w-16 h-16 rounded bg-light-surface-container-lowest p-gutter-sm flex items-center justify-center">
+              <div className="w-16 h-16 rounded-md bg-light-surface-container-lowest p-gutter-sm flex items-center justify-center">
                 <Image
                   src="/images/lsec-logo.png"
                   alt="ตราสัญลักษณ์ศูนย์การศึกษาพิเศษ ประจำจังหวัดลำพูน"
@@ -80,34 +76,34 @@ export function LoginForm({ supabaseReady }: LoginFormProps) {
                 />
               </div>
               <div className="flex flex-col gap-gutter-xs">
-                <span className="font-label text-label-md text-light-inverse-primary">
+                <span className="font-label text-label-md text-callout-blue-bright tracking-wide">
                   LSEC ACADEMIC DOCFLOW
                 </span>
-                <h1 className="font-headline text-headline-lg text-light-on-primary">
+                <h1 className="font-headline text-display-md text-light-on-primary">
                   ศูนย์การศึกษาพิเศษ ประจำจังหวัดลำพูน
                 </h1>
-                <p className="font-body text-body-md text-light-inverse-on-surface">
+                <p className="font-body text-body-md text-light-surface-container-high">
                   ระบบตรวจสอบและลงนามเอกสารวิชาการอิเล็กทรอนิกส์ (IEP, IIP, นิเทศ และเยี่ยมบ้าน)
                 </p>
               </div>
             </div>
 
-            <ul className="flex flex-col gap-gutter-md border-t border-light-primary-container pt-gutter-lg">
+            <ul className="flex flex-col gap-gutter-md border-t border-callout-navy-mid pt-gutter-lg">
               <li className="flex items-start gap-gutter-sm">
-                <ShieldCheck className="w-5 h-5 text-light-inverse-primary shrink-0 mt-0.5" />
-                <span className="font-body text-body-sm text-light-inverse-on-surface">
+                <ShieldCheck className="w-5 h-5 text-callout-blue-bright shrink-0 mt-0.5" />
+                <span className="font-body text-body-sm text-light-surface-container-low">
                   ยืนยันสิทธิ์การเข้าถึงและลงนามแยกตามบทบาทที่ผู้ดูแลระบบกำหนด
                 </span>
               </li>
               <li className="flex items-start gap-gutter-sm">
-                <PenTool className="w-5 h-5 text-light-inverse-primary shrink-0 mt-0.5" />
-                <span className="font-body text-body-sm text-light-inverse-on-surface">
+                <PenTool className="w-5 h-5 text-callout-blue-bright shrink-0 mt-0.5" />
+                <span className="font-body text-body-sm text-light-surface-container-low">
                   รองรับการวาดลายเซ็น อัปโหลดรูปลายเซ็น และติดตามลำดับการอนุมัติแบบเรียลไทม์
                 </span>
               </li>
               <li className="flex items-start gap-gutter-sm">
-                <History className="w-5 h-5 text-light-inverse-primary shrink-0 mt-0.5" />
-                <span className="font-body text-body-sm text-light-inverse-on-surface">
+                <History className="w-5 h-5 text-callout-blue-bright shrink-0 mt-0.5" />
+                <span className="font-body text-body-sm text-light-surface-container-low">
                   บันทึกประวัติการตรวจรับรองเอกสารทุกขั้นตอนเพื่อความโปร่งใสตรวจสอบได้
                 </span>
               </li>
@@ -136,20 +132,10 @@ export function LoginForm({ supabaseReady }: LoginFormProps) {
             {error && (
               <div
                 role="alert"
-                className="px-gutter-md py-gutter-sm rounded border border-light-error bg-light-error-container text-light-on-error-container flex items-center gap-gutter-sm"
+                className="px-gutter-md py-gutter-sm rounded-md border border-light-error bg-light-error-container text-light-on-error-container flex items-center gap-gutter-sm"
               >
                 <AlertCircle className="w-[18px] h-[18px] shrink-0" />
                 <span className="font-body text-body-sm">{error}</span>
-              </div>
-            )}
-
-            {successMsg && (
-              <div
-                role="status"
-                className="px-gutter-md py-gutter-sm rounded border border-light-success bg-light-success-container text-light-on-success-container flex items-center gap-gutter-sm"
-              >
-                <CheckCircle2 className="w-[18px] h-[18px] shrink-0" />
-                <span className="font-body text-body-sm">{successMsg}</span>
               </div>
             )}
 
@@ -168,7 +154,7 @@ export function LoginForm({ supabaseReady }: LoginFormProps) {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="กรอกชื่อผู้ใช้งาน (เช่น somying.j)"
-                  className="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:outline-none"
+                  className="w-full h-12 px-gutter-md rounded-md border border-light-on-surface bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-2 focus:border-light-primary focus:outline-none"
                 />
               </div>
 
@@ -189,7 +175,7 @@ export function LoginForm({ supabaseReady }: LoginFormProps) {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="กรอกรหัสผ่าน"
-                    className="w-full pl-gutter-md pr-10 py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-light-primary focus:outline-none"
+                    className="w-full h-12 pl-gutter-md pr-10 rounded-md border border-light-on-surface bg-light-surface-container-lowest text-light-on-surface font-body text-body-md focus:border-2 focus:border-light-primary focus:outline-none"
                   />
                   <button
                     type="button"
@@ -223,7 +209,7 @@ export function LoginForm({ supabaseReady }: LoginFormProps) {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-gutter-md px-gutter-lg rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-60 font-label text-label-lg flex items-center justify-center gap-gutter-xs transition-colors duration-state-change"
+                className="w-full h-11 px-gutter-lg rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container disabled:opacity-60 font-label text-label-lg tracking-[0.14px] flex items-center justify-center gap-gutter-xs transition-colors duration-state-change"
               >
                 <LogIn className="w-[18px] h-[18px]" />
                 <span>{loading ? 'กำลังตรวจสอบสิทธิ์...' : 'เข้าสู่ระบบจัดการเอกสาร'}</span>
