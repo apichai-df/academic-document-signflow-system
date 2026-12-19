@@ -366,7 +366,16 @@ CREATE POLICY workflow_routes_admin_write ON public.workflow_routes
 DROP POLICY IF EXISTS documents_select_policy ON public.documents;
 CREATE POLICY documents_select_policy ON public.documents
   FOR SELECT TO authenticated
-  USING (public.can_access_document(id));
+  USING (
+    owner_id = auth.uid()
+    OR public.is_executive_reviewer()
+    OR current_role_code = public.current_user_role()
+    OR (
+      public.current_user_role() = 'homeroom_lead'
+      AND classroom = public.current_user_classroom()
+    )
+    OR public.can_access_document(id)
+  );
 
 DROP POLICY IF EXISTS documents_insert_policy ON public.documents;
 CREATE POLICY documents_insert_policy ON public.documents

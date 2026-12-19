@@ -181,9 +181,14 @@ export async function POST(request: Request) {
       status: idx === 0 ? 'current' : 'waiting',
     }));
 
-    await supabase.from('document_steps').insert(stepRows);
+    const { error: stepsErr } = await supabase.from('document_steps').insert(stepRows);
+    if (stepsErr) {
+      await supabase.from('documents').delete().eq('id', insertedDoc.id);
+      await supabase.storage.from('academic-pdfs').remove([storagePath]);
+      return NextResponse.json({ error: stepsErr.message }, { status: 400 });
+    }
 
-    await supabase.from('audit_logs').insert({
+    const { error: auditErr } = await supabase.from('audit_logs').insert({
       document_id: insertedDoc.id,
       doc_code: insertedDoc.doc_code,
       document_title: insertedDoc.title,
@@ -196,6 +201,9 @@ export async function POST(request: Request) {
       action_label: 'ส่งเอกสารใหม่เข้าสายงาน',
       note: `สายงาน: ${route.name} • รอขั้นตอนที่ 1 (${firstStep.role_name_th})`,
     });
+    if (auditErr) {
+      console.error('Audit log insert error:', auditErr.message);
+    }
 
     return NextResponse.json({ document: insertedDoc }, { status: 201 });
   } catch {
