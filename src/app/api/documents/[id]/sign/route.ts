@@ -129,11 +129,23 @@ export async function POST(
     const signatureDataUrl = typeof body.signatureDataUrl === 'string' ? body.signatureDataUrl : '';
     const vaultSignatureId = typeof body.vaultSignatureId === 'string' ? body.vaultSignatureId : '';
     const pageNumber = Math.max(1, Number(body.pageNumber || 1));
-    const normX = Math.min(0.85, Math.max(0.02, Number(body.normX ?? 0.35)));
-    const normY = Math.min(0.88, Math.max(0.02, Number(body.normY ?? 0.72)));
+    const normX = Math.min(0.98, Math.max(0, Number(body.normX ?? 0.35)));
+    const normY = Math.min(0.98, Math.max(0, Number(body.normY ?? 0.72)));
+    const normW = Math.min(1 - normX, Math.max(0.05, Number(body.normW ?? 0.24)));
+    const normH = Math.min(1 - normY, Math.max(0.025, Number(body.normH ?? 0.08)));
     const includeDateStamp = Boolean(body.includeDateStamp);
-    const dateNormX = Math.min(0.85, Math.max(0.02, Number(body.dateNormX ?? normX)));
-    const dateNormY = Math.min(0.92, Math.max(0.02, Number(body.dateNormY ?? Math.min(0.9, normY + 0.09))));
+    const dateNormX = Math.min(0.95, Math.max(0, Number(body.dateNormX ?? normX)));
+    const dateNormY = Math.min(0.97, Math.max(0, Number(body.dateNormY ?? Math.min(0.94, normY + normH + 0.01))));
+    const annotations = Array.isArray(body.annotations)
+      ? (body.annotations as {
+          pageNumber: number;
+          normX: number;
+          normY: number;
+          normW: number;
+          normH: number;
+          dataUrl: string;
+        }[])
+      : [];
 
     let sigStoragePath = '';
     let sigBytes: Buffer | null = null;
@@ -218,29 +230,56 @@ export async function POST(
               : await pdfDoc.embedJpg(sigBytes);
         }
 
-        const maxW = 140;
-        const maxH = 54;
+        // Exact 1:1 rectangle matching the client preview box (object-contain centered inside)
+        const boxX = normX * pageW;
+        const boxW = normW * pageW;
+        const boxH = normH * pageH;
+        const boxY = pageH - (normY + normH) * pageH;
+
         const imgRatio = embeddedImg.width / Math.max(1, embeddedImg.height);
-        let sigBoxW = maxW;
-        let sigBoxH = maxW / imgRatio;
-        if (sigBoxH > maxH) {
-          sigBoxH = maxH;
-          sigBoxW = maxH * imgRatio;
+        const boxRatio = boxW / Math.max(1, boxH);
+        let drawW = boxW;
+        let drawH = boxH;
+        if (imgRatio > boxRatio) {
+          drawH = boxW / imgRatio;
+        } else {
+          drawW = boxH * imgRatio;
         }
-        const pdfX = Math.max(12, Math.min(pageW - sigBoxW - 12, normX * pageW));
-        const pdfY = Math.max(12, Math.min(pageH - sigBoxH - 12, pageH - normY * pageH - sigBoxH));
+        const drawX = boxX + (boxW - drawW) / 2;
+        const drawY = boxY + (boxH - drawH) / 2;
 
         targetPage.drawImage(embeddedImg, {
-          x: pdfX,
-          y: pdfY,
-          width: sigBoxW,
-          height: sigBoxH,
+          x: drawX,
+          y: drawY,
+          width: drawW,
+          height: drawH,
         });
+
+        // Stamp custom Thai text / symbol annotations on their respective pages
+        for (const ann of annotations) {
+          if (typeof ann.dataUrl !== 'string') continue;
+          const m = ann.dataUrl.match(/^data:image\/png;base64,(.+)$/);
+          if (!m) continue;
+          const annPageIdx = Math.min(pages.length - 1, Math.max(0, Number(ann.pageNumber || 1) - 1));
+          const annPage = pages[annPageIdx];
+          const { width: aw, height: ah } = annPage.getSize();
+          const ax = Math.max(0, Math.min(0.98, Number(ann.normX || 0)));
+          const ay = Math.max(0, Math.min(0.98, Number(ann.normY || 0)));
+          const aNormW = Math.max(0.02, Math.min(1 - ax, Number(ann.normW || 0.05)));
+          const aNormH = Math.max(0.015, Math.min(1 - ay, Number(ann.normH || 0.036)));
+          const annImg = await pdfDoc.embedPng(Buffer.from(m[1], 'base64'));
+          annPage.drawImage(annImg, {
+            x: ax * aw,
+            y: ah - (ay + aNormH) * ah,
+            width: aNormW * aw,
+            height: aNormH * ah,
+          });
+        }
 
         if (includeDateStamp) {
           const monoFont = await pdfDoc.embedFont(StandardFonts.Helvetica);
-          const dX = Math.max(12, Math.min(pageW - 130, dateNormX * pageW));
-          const dY = Math.max(12, Math.min(pageH - 24, pageH - dateNormY * pageH - 18));
+          const dX = Math.max(6, Math.min(pageW - 100, dateNormX * pageW));
+          const dY = Math.max(6, Math.min(pageH - 16, pageH - dateNormY * pageH - 14));
           targetPage.drawText(`Date: ${new Date().toISOString().slice(0, 10)}`, {
             x: dX,
             y: dY,

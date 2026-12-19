@@ -24,6 +24,11 @@ import type {
   SignatureRecord,
   UserProfile,
 } from '@/types/database';
+import {
+  renderAnnotationToPng,
+  type NormalizedBox,
+  type PdfAnnotation,
+} from '@/types/annotations';
 import { DocumentModals } from '@/components/DocumentModals';
 
 const PdfCanvasViewer = dynamic(
@@ -87,11 +92,16 @@ export function PdfSigningClient({
   const defaultVault = vaultSignatures.find((s) => s.is_default) || vaultSignatures[0] || null;
 
   const [pageNumber, setPageNumber] = useState(1);
-  const [normX, setNormX] = useState(0.35);
-  const [normY, setNormY] = useState(0.74);
+  const [sigBox, setSigBox] = useState<NormalizedBox>({
+    x: 0.35,
+    y: 0.72,
+    w: 0.24,
+    h: 0.08,
+  });
   const [showDateStamp, setShowDateStamp] = useState(false);
   const [dateNormX, setDateNormX] = useState(0.35);
   const [dateNormY, setDateNormY] = useState(0.84);
+  const [annotations, setAnnotations] = useState<PdfAnnotation[]>([]);
 
   const [sigMode, setSigMode] = useState<'vault' | 'draw' | 'upload'>(
     defaultVault ? 'vault' : 'draw'
@@ -162,14 +172,28 @@ export function PdfSigningClient({
     if (!canSign) return;
     setError(null);
 
+    const renderedAnnotations = annotations
+      .map((ann) => ({
+        pageNumber: ann.pageNumber,
+        normX: ann.x,
+        normY: ann.y,
+        normW: ann.w,
+        normH: ann.h,
+        dataUrl: renderAnnotationToPng(ann),
+      }))
+      .filter((a) => Boolean(a.dataUrl));
+
     const payload: Record<string, unknown> = {
       action: 'approve',
       pageNumber,
-      normX,
-      normY,
+      normX: sigBox.x,
+      normY: sigBox.y,
+      normW: sigBox.w,
+      normH: sigBox.h,
       includeDateStamp: showDateStamp,
       dateNormX,
       dateNormY,
+      annotations: renderedAnnotations,
     };
 
     if (sigMode === 'vault') {
@@ -391,12 +415,8 @@ export function PdfSigningClient({
             canSign={canSign}
             pageNumber={pageNumber}
             onPageChange={setPageNumber}
-            normX={normX}
-            normY={normY}
-            onMoveSignature={(x, y) => {
-              setNormX(x);
-              setNormY(y);
-            }}
+            sigBox={sigBox}
+            onChangeSigBox={setSigBox}
             showDateStamp={showDateStamp}
             dateNormX={dateNormX}
             dateNormY={dateNormY}
@@ -404,6 +424,16 @@ export function PdfSigningClient({
               setDateNormX(x);
               setDateNormY(y);
             }}
+            annotations={annotations}
+            onAddAnnotation={(ann) => setAnnotations((prev) => [...prev, ann])}
+            onUpdateAnnotation={(id, patch) =>
+              setAnnotations((prev) =>
+                prev.map((a) => (a.id === id ? { ...a, ...patch } : a))
+              )
+            }
+            onDeleteAnnotation={(id) =>
+              setAnnotations((prev) => prev.filter((a) => a.id !== id))
+            }
           />
         </section>
 
